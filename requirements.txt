@@ -1,0 +1,5 @@
+flask
+pymysql
+cryptography   # потрібна PyMySQL для автентифікації caching_sha2_password у MySQL 8.x
+requests
+boto3

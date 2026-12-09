@@ -1,0 +1,16 @@
+# секрети і ключі ніколи не потрапляють у репозиторій
+*.pem
+*.key
+*.env
+.env
+.lr6-state
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+
+# резервні копії та тимчасові файли
+*.sql
+*.sql.gz
+__pycache__/
+*.pyc
+.venv/
