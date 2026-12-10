@@ -36,7 +36,7 @@ git clone https://github.com/mykytaprokhorenko/lr6-shop.git
 cd lr6-shop
 chmod +x deploy/*.sh scripts/*.sh
 ./deploy/up.sh <ваша-публічна-IP>        # ~15 хв: security groups, S3, RDS, 3 × EC2
-source ~/.lr6-state && echo $SHOP        # адреса Магазину
+set -a; source ~/.lr6-state; set +a; echo $SHOP   # адреса Магазину (SHOP, BUCKET)
 ```
 
 `up.sh` створює всі ресурси без ручних дій у консолі. На кожному EC2 user data встановлює залежності,
@@ -64,7 +64,7 @@ curl $SHOP/state
 ## Сценарії рівня 1
 
 ```bash
-source ~/.lr6-state
+set -a; source ~/.lr6-state; set +a
 
 # 1.1 Звичайна покупка
 curl -X POST $SHOP/admin/reset

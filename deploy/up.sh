@@ -154,7 +154,7 @@ for i in $(seq 1 60); do
   if curl -s -m 5 "http://$SHOP_IP:8080/state" | grep -q '"stock"'; then
     log "Систему піднято. Магазин: http://$SHOP_IP:8080"
     curl -s "http://$SHOP_IP:8080/state"; echo
-    echo "Щоб працювати з адресою Магазину: source ~/.lr6-state && echo \$SHOP"
+    echo "Щоб працювати з адресою Магазину: set -a; source ~/.lr6-state; set +a; echo \$SHOP"
     exit 0
   fi
   sleep 10

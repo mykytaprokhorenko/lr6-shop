@@ -3,6 +3,8 @@
 #
 # Використання:  SHOP=http://<IP>:8080 ./scripts/check.sh
 set -u
+# адреса Магазину: зі змінної SHOP або з файлу ~/.lr6-state, який створює up.sh
+[ -z "${SHOP:-}" ] && [ -f "$HOME/.lr6-state" ] && source "$HOME/.lr6-state"
 SHOP="${SHOP:?Задайте адресу Магазину: export SHOP=http://<IP>:8080}"
 
 curl -s "$SHOP/state" | python3 -c '

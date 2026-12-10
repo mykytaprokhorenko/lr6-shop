@@ -6,6 +6,8 @@
 # Використання:  SHOP=http://<IP>:8080 ./scripts/load.sh [N=20]
 #   (у CloudShell після up.sh:  source ~/.lr6-state && ./scripts/load.sh)
 set -u
+# адреса Магазину: зі змінної SHOP або з файлу ~/.lr6-state, який створює up.sh
+[ -z "${SHOP:-}" ] && [ -f "$HOME/.lr6-state" ] && source "$HOME/.lr6-state"
 SHOP="${SHOP:?Задайте адресу Магазину: export SHOP=http://<IP>:8080}"
 N="${1:-20}"
 OUT=$(mktemp -d)
