@@ -30,7 +30,7 @@ if aws rds describe-db-instances --db-instance-identifier "$DB_ID" >/dev/null 2>
 fi
 
 # 3. S3-бакет разом з чеками і резервними копіями
-if aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
+if aws s3api head-bucket --bucket "$BUCKET" >/dev/null 2>&1; then
   log "Видалення бакета s3://$BUCKET"
   aws s3 rb "s3://$BUCKET" --force >/dev/null
 fi
@@ -41,7 +41,7 @@ for name in lr6-rds-sg lr6-warehouse-sg lr6-bank-sg lr6-shop-sg; do
          --query 'SecurityGroups[0].GroupId' --output text)
   [ "$id" = "None" ] && continue
   for try in $(seq 1 12); do                      # мережеві інтерфейси звільняються не одразу
-    aws ec2 delete-security-group --group-id "$id" 2>/dev/null && { log "Видалено $name ($id)"; break; }
+    aws ec2 delete-security-group --group-id "$id" >/dev/null 2>&1 && { log "Видалено $name ($id)"; break; }
     sleep 10
   done
 done

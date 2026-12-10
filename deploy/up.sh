@@ -61,7 +61,7 @@ done
 log "Security groups: shop $SG_SHOP, warehouse $SG_WH, bank $SG_BANK, rds $SG_RDS"
 
 # ---------------------------------------------------------------- 2. S3-бакет
-aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null || aws s3 mb "s3://$BUCKET" >/dev/null
+aws s3api head-bucket --bucket "$BUCKET" >/dev/null 2>&1 || aws s3 mb "s3://$BUCKET" >/dev/null
 log "S3: s3://$BUCKET"
 
 # ---------------------------------------------------------------- 3. RDS MySQL (Single-AZ)
